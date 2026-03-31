@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO -->
+  <title>MutasiBank — Konversi Mutasi Bank PDF ke Excel Otomatis</title>
+  <meta name="description" content="Ubah file mutasi bank PDF menjadi Excel dalam hitungan detik. Mendukung BCA, Mandiri, BRI, BNI, CIMB, Danamon. Gratis untuk dicoba, tanpa registrasi." />
+  <meta name="keywords" content="mutasi bank, PDF ke Excel, konversi mutasi, BCA, Mandiri, BRI, BNI, CIMB, Danamon, rekening koran" />
+  <meta name="author" content="MutasiBank" />
+  <link rel="canonical" href="https://vsebas7.github.io/" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="MutasiBank — Konversi Mutasi Bank PDF ke Excel" />
+  <meta property="og:description" content="Ubah file mutasi bank PDF menjadi Excel dalam hitungan detik. Tanpa registrasi, langsung pakai." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://vsebas7.github.io/" />
+
+  <!-- Schema Markup -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "MutasiBank",
+    "description": "Konversi mutasi bank PDF ke Excel otomatis. Mendukung BCA, Mandiri, BRI, BNI, CIMB, Danamon.",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Web",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "IDR"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:    #0f0f0f;
+      --paper:  #f8f6f1;
+      --muted:  #6b6860;
+      --accent: #1a5c3a;
+      --border: #e0ddd6;
+      --card:   #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(248,246,241,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem; height: 60px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo {
+      font-family: 'Instrument Serif', serif;
+      font-size: 1.3rem; color: var(--ink);
+      text-decoration: none; letter-spacing: -0.02em;
+    }
+    .nav-cta {
+      background: var(--ink); color: var(--paper);
+      padding: 0.45rem 1.1rem; border-radius: 6px;
+      text-decoration: none; font-size: 0.85rem; font-weight: 500;
+      transition: opacity 0.2s;
+    }
+    .nav-cta:hover { opacity: 0.8; }
+
+    /* ── HERO ── */
+    .hero {
+      max-width: 720px; margin: 0 auto;
+      padding: 7rem 2rem 5rem; text-align: center;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: #e8f0eb; color: var(--accent);
+      font-size: 0.78rem; font-weight: 500;
+      padding: 0.3rem 0.9rem; border-radius: 999px;
+      margin-bottom: 1.8rem; letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+    .hero h1 {
+      font-family: 'Instrument Serif', serif;
+      font-size: clamp(2.4rem, 6vw, 3.8rem);
+      line-height: 1.15; letter-spacing: -0.03em;
+      color: var(--ink); margin-bottom: 1.3rem;
+    }
+    .hero h1 em { font-style: italic; color: var(--accent); }
+    .hero p {
+      font-size: 1.1rem; color: var(--muted);
+      max-width: 520px; margin: 0 auto 2.5rem; font-weight: 300;
+    }
+    .hero-actions {
+      display: flex; gap: 1rem;
+      justify-content: center; flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: var(--ink); color: var(--paper);
+      padding: 0.8rem 2rem; border-radius: 8px;
+      text-decoration: none; font-weight: 500; font-size: 0.95rem;
+      transition: opacity 0.2s, transform 0.2s; display: inline-block;
+    }
+    .btn-primary:hover { opacity: 0.85; transform: translateY(-1px); }
+    .btn-ghost {
+      color: var(--muted); padding: 0.8rem 2rem; border-radius: 8px;
+      text-decoration: none; font-size: 0.95rem;
+      border: 1px solid var(--border);
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-ghost:hover { border-color: var(--ink); color: var(--ink); }
+
+    /* ── DEMO VISUAL ── */
+    .demo-wrap { max-width: 680px; margin: 4rem auto 0; padding: 0 2rem; }
+    .demo-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 2rem;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+    }
+    .demo-header {
+      display: flex; align-items: center; gap: 0.5rem;
+      margin-bottom: 1.5rem; font-size: 0.8rem; color: var(--muted);
+    }
+    .demo-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .d1 { background: #ff5f57; } .d2 { background: #febc2e; } .d3 { background: #28c840; }
+    .demo-flow {
+      display: flex; align-items: center; gap: 1rem;
+      justify-content: center; flex-wrap: wrap;
+    }
+    .demo-box {
+      background: var(--paper); border: 1px solid var(--border);
+      border-radius: 10px; padding: 1.2rem 1.5rem;
+      text-align: center; min-width: 130px;
+    }
+    .demo-box .icon { font-size: 1.8rem; margin-bottom: 0.4rem; }
+    .demo-box .label { font-size: 0.8rem; color: var(--muted); }
+    .demo-box .name { font-size: 0.9rem; font-weight: 500; }
+    .demo-arrow {
+      font-size: 1.2rem; color: var(--muted);
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 0.4; transform: translateX(0); }
+      50% { opacity: 1; transform: translateX(3px); }
+    }
+    .demo-box.result { background: #f0f7f3; border-color: #c3dece; }
+
+    /* ── DIVIDER ── */
+    .divider { max-width: 680px; margin: 5rem auto; border: none; border-top: 1px solid var(--border); }
+
+    /* ── BANKS ── */
+    .banks { max-width: 680px; margin: 0 auto; padding: 0 2rem; text-align: center; }
+    .section-label {
+      font-size: 0.78rem; text-transform: uppercase;
+      letter-spacing: 0.1em; color: var(--muted);
+      margin-bottom: 1.5rem; font-weight: 500;
+    }
+    .bank-list { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; }
+    .bank-tag {
+      background: var(--card); border: 1px solid var(--border);
+      padding: 0.4rem 1rem; border-radius: 999px;
+      font-size: 0.85rem; font-weight: 500; color: var(--ink);
+    }
+
+    /* ── FEATURES ── */
+    .features { max-width: 680px; margin: 5rem auto 0; padding: 0 2rem; }
+    .features-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1px; background: var(--border);
+      border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
+    }
+    .feature-item { background: var(--card); padding: 1.8rem; }
+    .feature-icon { font-size: 1.4rem; margin-bottom: 0.8rem; }
+    .feature-title { font-weight: 500; font-size: 0.95rem; margin-bottom: 0.4rem; }
+    .feature-desc { font-size: 0.83rem; color: var(--muted); line-height: 1.5; }
+
+    /* ── PRICING ── */
+    .pricing { max-width: 760px; margin: 5rem auto 0; padding: 0 2rem; }
+    .pricing-title {
+      font-family: 'Instrument Serif', serif;
+      font-size: 2rem; letter-spacing: -0.02em;
+      margin-bottom: 0.5rem; text-align: center;
+    }
+    .pricing-sub {
+      text-align: center; color: var(--muted);
+      font-size: 0.9rem; margin-bottom: 2.5rem; font-weight: 300;
+    }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+    @media (max-width: 600px) { .pricing-grid { grid-template-columns: 1fr; } }
+
+    .plan-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.8rem; position: relative;
+      transition: box-shadow 0.2s;
+    }
+    .plan-card:hover { box-shadow: 0 6px 24px rgba(0,0,0,0.08); }
+    .plan-card.popular { border-color: var(--accent); }
+    .popular-badge {
+      position: absolute; top: -10px; left: 50%; transform: translateX(-50%);
+      background: var(--accent); color: white;
+      font-size: 0.7rem; font-weight: 500;
+      padding: 0.2rem 0.8rem; border-radius: 999px; white-space: nowrap;
+    }
+    .plan-name {
+      font-size: 0.78rem; text-transform: uppercase;
+      letter-spacing: 0.08em; color: var(--muted);
+      margin-bottom: 0.8rem; font-weight: 500;
+    }
+    .plan-price {
+      font-family: 'Instrument Serif', serif;
+      font-size: 2rem; letter-spacing: -0.02em;
+      line-height: 1; margin-bottom: 0.3rem;
+    }
+    .plan-price span {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem; color: var(--muted); font-weight: 300;
+    }
+    .plan-annual {
+      font-size: 0.78rem; color: var(--accent);
+      margin-bottom: 1.2rem; font-weight: 500;
+    }
+    .plan-features {
+      list-style: none; margin: 0 0 1.5rem;
+      display: flex; flex-direction: column; gap: 0.5rem;
+    }
+    .plan-features li {
+      font-size: 0.83rem; color: var(--muted);
+      display: flex; align-items: flex-start; gap: 0.5rem;
+    }
+    .plan-features li::before {
+      content: "✓"; color: var(--accent);
+      font-weight: 600; flex-shrink: 0; margin-top: 1px;
+    }
+    .plan-features li.no::before { content: "–"; color: var(--border); }
+    .plan-btn {
+      display: block; text-align: center; padding: 0.65rem;
+      border-radius: 7px; font-size: 0.85rem; font-weight: 500;
+      text-decoration: none; transition: opacity 0.2s;
+      border: 1px solid var(--border); color: var(--ink);
+    }
+    .plan-card.popular .plan-btn {
+      background: var(--accent); color: white; border-color: var(--accent);
+    }
+    .plan-btn:hover { opacity: 0.8; }
+
+    /* ── CTA ── */
+    .cta-section { max-width: 680px; margin: 6rem auto; padding: 0 2rem; text-align: center; }
+    .cta-box {
+      background: var(--ink); color: var(--paper);
+      border-radius: 16px; padding: 3.5rem 2rem;
+    }
+    .cta-box h2 {
+      font-family: 'Instrument Serif', serif;
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      letter-spacing: -0.02em; margin-bottom: 0.8rem;
+    }
+    .cta-box p { color: #a8a49e; font-size: 0.95rem; margin-bottom: 2rem; font-weight: 300; }
+    .cta-box .btn-primary { background: var(--paper); color: var(--ink); }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem; text-align: center;
+      font-size: 0.8rem; color: var(--muted);
+    }
+
+    /* ── ANIMATIONS ── */
+    .fade-up { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="/" class="nav-logo">MutasiBank</a>
+    <a href="https://bank-mutation-extractor.streamlit.app" class="nav-cta">Coba Gratis →</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero fade-up">
+    <div class="hero-badge">✦ Tanpa Registrasi</div>
+    <h1>Mutasi bank PDF<br/>jadi Excel <em>dalam detik</em></h1>
+    <p>Upload file mutasi dari bank manapun, langsung konversi ke Excel yang rapi. Tidak perlu registrasi untuk mencoba.</p>
+    <div class="hero-actions">
+      <a href="https://bank-mutation-extractor.streamlit.app" class="btn-primary">Coba Sekarang — Gratis</a>
+      <a href="#harga" class="btn-ghost">Lihat Harga</a>
+    </div>
+  </section>
+
+  <!-- DEMO VISUAL -->
+  <div class="demo-wrap fade-up">
+    <div class="demo-card">
+      <div class="demo-header">
+        <div class="demo-dot d1"></div>
+        <div class="demo-dot d2"></div>
+        <div class="demo-dot d3"></div>
+        <span style="margin-left:0.5rem">MutasiBank — Konversi Otomatis</span>
+      </div>
+      <div class="demo-flow">
+        <div class="demo-box">
+          <div class="icon">📄</div>
+          <div class="name">mutasi_bca.pdf</div>
+          <div class="label">File PDF kamu</div>
+        </div>
+        <div class="demo-arrow">→</div>
+        <div class="demo-box">
+          <div class="icon">🔍</div>
+          <div class="name">Auto Detect</div>
+          <div class="label">Kenali bank</div>
+        </div>
+        <div class="demo-arrow">→</div>
+        <div class="demo-box result">
+          <div class="icon">📊</div>
+          <div class="name">mutasi_bca.xlsx</div>
+          <div class="label">Siap didownload</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider" />
+
+  <!-- BANKS -->
+  <section class="banks fade-up">
+    <div class="section-label">Bank yang didukung</div>
+    <div class="bank-list">
+      <span class="bank-tag">BCA</span>
+      <span class="bank-tag">Mandiri</span>
+      <span class="bank-tag">BRI</span>
+      <span class="bank-tag">BNI</span>
+      <span class="bank-tag">CIMB Niaga</span>
+      <span class="bank-tag">Danamon</span>
+      <span class="bank-tag">Mandiri Rekening Koran</span>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features fade-up" id="fitur">
+    <div class="section-label" style="text-align:center;margin-bottom:1.5rem">Fitur</div>
+    <div class="features-grid">
+      <div class="feature-item">
+        <div class="feature-icon">⚡</div>
+        <div class="feature-title">Auto Detect Bank</div>
+        <div class="feature-desc">Tidak perlu pilih bank manual. Upload langsung, sistem kenali otomatis.</div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">📅</div>
+        <div class="feature-title">Dikelompokkan per Bulan</div>
+        <div class="feature-desc">Hasil Excel dipisah per sheet per bulan. Rapi dan mudah dianalisis.</div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🔒</div>
+        <div class="feature-title">Data Tidak Disimpan</div>
+        <div class="feature-desc">File kamu diproses langsung dan tidak pernah disimpan di server kami.</div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">📂</div>
+        <div class="feature-title">Upload Banyak PDF</div>
+        <div class="feature-desc">Upload beberapa bulan sekaligus, otomatis digabung ke satu file Excel.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="pricing fade-up" id="harga">
+    <h2 class="pricing-title">Harga</h2>
+    <p class="pricing-sub">Mulai gratis tanpa registrasi, upgrade kapan saja.</p>
+    <div class="pricing-grid">
+
+      <!-- FREE -->
+      <div class="plan-card">
+        <div class="plan-name">Tamu</div>
+        <div class="plan-price">Rp 0</div>
+        <div class="plan-annual">&nbsp;</div>
+        <ul class="plan-features">
+          <li>1 PDF per sesi</li>
+          <li>10 transaksi pertama</li>
+          <li>Semua bank</li>
+          <li class="no">Multi PDF sekaligus</li>
+          <li class="no">Semua transaksi</li>
+        </ul>
+        <a href="https://bank-mutation-extractor.streamlit.app" class="plan-btn">Coba Gratis</a>
+      </div>
+
+      <!-- PRO -->
+      <div class="plan-card popular">
+        <div class="popular-badge">Populer</div>
+        <div class="plan-name">Pro</div>
+        <div class="plan-price">99rb <span>/bulan</span></div>
+        <div class="plan-annual">atau 990rb/tahun — hemat 2 bulan</div>
+        <ul class="plan-features">
+          <li>Maks. 6 PDF per sesi</li>
+          <li>Semua transaksi</li>
+          <li>Bank Mandiri, BRI, CIMB</li>
+          <li>PDF berpassword</li>
+          <li class="no">Semua bank</li>
+        </ul>
+        <a href="https://bank-mutation-extractor.streamlit.app" class="plan-btn">Mulai Pro</a>
+      </div>
+
+      <!-- ENTERPRISE -->
+      <div class="plan-card">
+        <div class="plan-name">Enterprise</div>
+        <div class="plan-price">299rb <span>/bulan</span></div>
+        <div class="plan-annual">atau 2.990rb/tahun — hemat 2 bulan</div>
+        <ul class="plan-features">
+          <li>Maks. 12 PDF per sesi</li>
+          <li>Semua transaksi</li>
+          <li>Semua bank didukung</li>
+          <li>PDF berpassword</li>
+          <li>Prioritas support</li>
+        </ul>
+        <a href="https://bank-mutation-extractor.streamlit.app" class="plan-btn">Mulai Enterprise</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta-section fade-up">
+    <div class="cta-box">
+      <h2>Tidak perlu registrasi.</h2>
+      <p>Langsung upload PDF mutasi kamu dan download hasilnya.</p>
+      <a href="https://bank-mutation-extractor.streamlit.app" class="btn-primary">Coba Sekarang →</a>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2025 MutasiBank. Dibuat dengan ☕ di Indonesia.</p>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(el => { if (el.isIntersecting) el.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
